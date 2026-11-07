@@ -110,7 +110,7 @@ The same image runs on AWS Lambda through the [Lambda Web Adapter](https://githu
 
 One-time setup:
 
-1. In AWS CloudFormation, create a stack from `infra/github-oidc.yaml`. It creates the role `predictapi-github-deploy`, which only `main` of this repo can assume and which can only touch `predictapi*` resources. Copy its `DeployRoleArn` output.
+1. In AWS CloudFormation, create a stack named `github-oidc-predictapi` from `infra/github-oidc.yaml` (the name must not start with `predictapi`, so the deploy role cannot modify it). It creates the role `predictapi-github-deploy`, which only `main` of this repo can assume and which can only touch `predictapi*` resources. Copy its `DeployRoleArn` output.
 2. In GitHub → Settings → Secrets and variables → Actions:
    - Variables: `AWS_DEPLOY_ROLE_ARN` (step 1) and `AWS_REGION`.
    - Secret: `DATABASE_URL` (the Neon connection string).

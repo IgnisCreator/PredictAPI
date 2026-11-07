@@ -92,7 +92,8 @@ Resources:
                   - iam:DeleteRolePolicy
                   - iam:GetRolePolicy
                   - iam:PassRole
-                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/predictapi-*
+                # Solo el rol que SAM crea para la función; nunca este mismo rol de despliegue
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/predictapi-PredictApiFunctionRole-*
               - Sid: LogGroup
                 Effect: Allow
                 Action: logs:*

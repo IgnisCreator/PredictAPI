@@ -86,7 +86,7 @@ La misma imagen corre en AWS Lambda gracias al [Lambda Web Adapter](https://gith
 
 Configuración, una sola vez:
 
-1. En AWS CloudFormation, crea un stack con `infra/github-oidc.yaml`. Copia el valor de salida `DeployRoleArn`.
+1. En AWS CloudFormation, crea un stack llamado `github-oidc-predictapi` con `infra/github-oidc.yaml` (el nombre no debe empezar con `predictapi`, para que el rol de despliegue no pueda modificarlo). Copia el valor de salida `DeployRoleArn`.
 2. En GitHub → Settings → Secrets and variables → Actions:
    - Variables: `AWS_DEPLOY_ROLE_ARN` y `AWS_REGION`.
    - Secret: `DATABASE_URL` (la cadena de conexión de Neon).
